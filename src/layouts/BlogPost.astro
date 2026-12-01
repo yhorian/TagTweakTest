@@ -10,29 +10,25 @@ type Props = CollectionEntry<"blog">["data"];
 const { title, description, pubDate, updatedDate } = Astro.props;
 ---
 <!-- Wraps articles with header and footer and displays the title with dates. -->
+<!doctype html>
 <html lang="en">
   <head>
     <BaseHead title={title} description={description} />
   </head>
-  <body>
+  <body class="flex min-h-screen flex-col">
     <Header />
-    <main>
-      <article class="prose dark:prose-invert">
-          <div class="title">
-            <div class="date">
-              <FormattedDate date={pubDate} />
-              {
-                updatedDate && (
-                  <div class="last-updated-on">
-                    Last updated on <FormattedDate date={updatedDate} />
-                  </div>
-                )
-              }
-            </div>
-            <h1>{title}</h1>
-            <hr />
-          </div>
+    <main id="main" tabindex="-1" class="mx-auto w-full max-w-reading flex-1 px-4 pt-12 pb-16 wide:px-8">
+      <article>
+        <header class="mb-8 grid gap-3 border-b border-border pb-6">
+          <h1 class="text-3xl leading-tight font-bold tracking-tight wide:text-5xl">{title}</h1>
+          <p class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-sm text-ink-muted">
+            <FormattedDate date={pubDate} />
+            {updatedDate && <span>Updated <FormattedDate date={updatedDate} /></span>}
+          </p>
+        </header>
+        <div class="ttt-prose text-lg leading-relaxed">
           <slot />
+        </div>
       </article>
     </main>
     <Footer />

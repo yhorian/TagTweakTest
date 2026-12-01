@@ -1,103 +1,224 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+﻿@import "tailwindcss" source(none);
 
-@layer utilities {
-    h1 {
-        @apply text-4xl font-bold;
-    }
+@source "../";
 
-    h2 {
-        @apply text-3xl font-bold;
-    }
+@theme inline {
+  --font-sans: Aptos, "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 
-    h3 {
-        @apply text-2xl font-bold;
-    }
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-focus: var(--focus);
+  --color-hero: var(--hero);
+  --color-hero-ink: var(--hero-ink);
+  --color-hero-highlight: var(--hero-highlight);
+  --color-hero-muted: var(--hero-muted);
+  --color-diagram: var(--diagram);
+  --color-diagram-dot: var(--diagram-dot);
+  --color-diagram-border: var(--diagram-border);
+  --color-diagram-ink: var(--diagram-ink);
+  --color-diagram-line: var(--diagram-line);
+  --color-diagram-selected-ink: var(--diagram-selected-ink);
+  --color-selected: var(--selected);
+  --color-selected-ink: var(--selected-ink);
+  --color-row-hover: var(--row-hover);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --container-site: 78rem;
+  --container-reading: 49rem;
+  --breakpoint-wide: 42rem;
+}
 
-    h4 {
-        @apply text-xl font-medium;
-    }
+:root {
+  color-scheme: light;
+  --surface: #fff6eb;
+  --surface-raised: #fff6eb;
+  --surface-sunken: #fffaf4;
+  --ink: #321c14;
+  --ink-muted: #694b40;
+  --border: #e4c6b2;
+  --border-strong: #a5745b;
+  --accent: #8d3210;
+  --accent-strong: #6d2b13;
+  --accent-soft: #ffdfc1;
+  --on-accent: #fffaf4;
+  --focus: #9c3b15;
+  --hero: #812d12;
+  --hero-ink: #fffaf4;
+  --hero-highlight: #ffc285;
+  --hero-muted: #ffe9d7;
+  --diagram: #ffdfc1;
+  --diagram-dot: #c98858;
+  --diagram-border: #dda780;
+  --diagram-ink: #6d2b13;
+  --diagram-line: #945432;
+  --diagram-selected-ink: var(--hero-highlight);
+  --selected: #812d12;
+  --selected-ink: #fffaf4;
+  --row-hover: #ffead9;
+  --success: #1d7044;
+  --success-soft: #e2f3e9;
+  --warning: #8a5600;
+  --warning-soft: #fdf3dc;
+  --danger: #b3261e;
+  --danger-soft: #fdeceb;
+}
 
-    h5 {
-        @apply text-lg font-medium;
-    }
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface: #1e1511;
+    --surface-raised: #2b1c16;
+    --surface-sunken: #221610;
+    --ink: #fff3e8;
+    --ink-muted: #d6b7a8;
+    --border: #54372b;
+    --border-strong: #a67055;
+    --accent: #ffae73;
+    --accent-strong: #ffd4b2;
+    --accent-soft: #41261b;
+    --on-accent: #2d160d;
+    --focus: #ffae73;
+    --hero: #3f2117;
+    --hero-ink: #fff4e9;
+    --hero-highlight: #ffae73;
+    --hero-muted: #edcfc0;
+    --diagram: #41261b;
+    --diagram-dot: #875139;
+    --diagram-border: #64402f;
+    --diagram-ink: #ffd4b2;
+    --diagram-line: #bf805d;
+    --diagram-selected-ink: var(--selected-ink);
+    --selected: #ffae73;
+    --selected-ink: #2d160d;
+    --row-hover: #2e201a;
+    --success: #75dca3;
+    --success-soft: #172c22;
+    --warning: #f0b74a;
+    --warning-soft: #2b2210;
+    --danger: #ff9a91;
+    --danger-soft: #33161a;
+  }
+}
 
-    h6 {
-        @apply text-base font-medium;
-    }
+@layer base {
+  body {
+    @apply bg-surface font-sans text-base text-ink;
+  }
+
+  a {
+    @apply text-accent underline-offset-[.22em] hover:text-accent-strong;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+  }
 }
 
 @layer components {
-    main {
-        --padding-inline: 6rem;
-        --content-max-width: 900px;
-        --breakout-max-width: 1200px;
+  /* Markdown and MDX render these elements without utility classes. */
+  .ttt-prose > * {
+    @apply mb-6;
+  }
 
-        --breakout-size: calc((var(--breakout-max-width) - var(--content-max-width)) / 2);
-        display: grid;
-        grid-template-columns:
-            [full-width-start] minmax(var(--padding-inline), 1fr) [breakout-start] minmax(0, var(--breakout-size)) [content-start] min(100% - (var(--padding-inline) * 2),
-                var(--content-max-width)) [content-end] minmax(0, var(--breakout-size)) [breakout-end] minmax(var(--padding-inline), 1fr) [full-width-end];
-    }
+  .ttt-prose h1 {
+    @apply text-3xl leading-tight font-semibold;
+  }
 
-    @media (max-width: 640px) {
-        main {
-            --padding-inline: 3rem;
-        }
-    }
+  .ttt-prose h2 {
+    @apply mt-12 mb-3 text-2xl leading-tight font-semibold;
+  }
 
-    main > :not(.breakout, .full-width),
-    .full-width> :not(.breakout, .full-width) {
-        grid-column: content;
-    }
+  .ttt-prose h3 {
+    @apply mt-8 mb-3 text-xl leading-snug font-semibold;
+  }
 
-    main > .breakout {
-        grid-column: breakout;
-    }
+  .ttt-prose h4 {
+    @apply mt-6 mb-2 text-lg font-semibold;
+  }
 
-    main > .full-width {
-        grid-column: full-width;
-        display: grid;
-        grid-template-columns: inherit;
-    }
+  .ttt-prose a {
+    @apply underline;
+  }
 
-    img.full-width {
-        width: 100%;
-        max-height: 45vh;
-        object-fit: cover;
-    }
+  .ttt-prose ul, .ttt-prose ol {
+    @apply pl-6;
+  }
 
-    .flow>*+* {
-        margin-top: var(--flow-spacing, 1em);
-    }
+  .ttt-prose ul {
+    @apply list-disc;
+  }
 
-    a:active,
-    a.active {
-        @apply brightness-110;
-        @apply backdrop-brightness-110;
-        @apply text-opacity-50;
-    }
-}
+  .ttt-prose ol {
+    @apply list-decimal;
+  }
 
-@font-face {
-    font-family: 'Atkinson';
-    src: url('/fonts/atkinson-regular.woff') format('woff');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
+  .ttt-prose li + li {
+    @apply mt-2;
+  }
 
-@font-face {
-    font-family: 'Atkinson';
-    src: url('/fonts/atkinson-bold.woff') format('woff');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}
+  .ttt-prose :not(pre) > code {
+    @apply rounded-sm border border-border bg-surface-sunken px-1 font-mono text-[.88em] break-words;
+  }
 
-body {
-    font-family: 'Atkinson', sans-serif;
-    @apply bg-ttt-grey dark:bg-slate-800;
-    @apply text-stone-800 dark:text-white;
+  .ttt-prose pre {
+    @apply overflow-x-auto rounded-md border border-border p-4 text-sm;
+  }
+
+  .ttt-prose table {
+    @apply block w-full overflow-x-auto rounded-md border border-border text-sm leading-relaxed;
+  }
+
+  .ttt-prose th, .ttt-prose td {
+    @apply border-b border-border px-3 py-2 text-left align-top;
+  }
+
+  .ttt-prose th {
+    @apply bg-surface-raised font-semibold;
+  }
+
+  .ttt-prose tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .ttt-prose tbody tr:nth-child(even) {
+    @apply bg-surface-sunken;
+  }
+
+  .ttt-prose :is(td, th).num {
+    @apply text-right font-mono tabular-nums;
+  }
+
+  .ttt-prose blockquote {
+    @apply border-l-2 border-border-strong pl-4 text-ink-muted;
+  }
+
+  .ttt-prose figcaption {
+    @apply mt-2 text-sm text-ink-muted;
+  }
+
+  .ttt-prose hr {
+    @apply border-border;
+  }
+
+  .ttt-callout {
+    @apply grid gap-1 rounded-md border p-4 text-sm;
+  }
+
+  .ttt-callout-note { background: var(--accent-soft); border-color: var(--accent); }
+  .ttt-callout-tip { background: var(--success-soft); border-color: var(--success); }
+  .ttt-callout-warning { background: var(--warning-soft); border-color: var(--warning); }
+  .ttt-callout-danger { background: var(--danger-soft); border-color: var(--danger); }
 }

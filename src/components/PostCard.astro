@@ -9,12 +9,19 @@ interface Props {
 const { post } = Astro.props as Props;
 ---
 
-<article class="bg-white dark:bg-slate-700 rounded-lg shadow p-4 my-4 flex flex-col gap-2">
-  <h2 class="text-2xl font-bold">
-    <a href={`/${post.slug}/`} class="hover:underline">{post.data.title}</a>
-  </h2>
-  <p class="text-sm text-gray-600 dark:text-gray-300">
-    <FormattedDate date={post.data.pubDate} />
-  </p>
-  <p>{post.data.description}</p>
+<article
+  class="relative grid grid-cols-[minmax(0,1fr)_max-content] items-baseline gap-x-[clamp(.8rem,2.5vw,2rem)] gap-y-1 border-b border-border py-4 hover:bg-row-hover wide:grid-cols-[7.6rem_minmax(0,1fr)_max-content] [&[hidden]]:hidden"
+  data-topic={post.data.topic ?? ''}
+>
+  <p class="font-mono text-[.81rem] leading-[1.4] text-ink-muted"><FormattedDate date={post.data.pubDate} /></p>
+  <div class="col-span-2 row-start-2 wide:col-span-1 wide:row-start-auto">
+    <h3 class="text-[clamp(1.08rem,2vw,1.4rem)] leading-[1.18] font-bold tracking-[-.034em]">
+      <a
+        class="text-ink no-underline after:absolute after:inset-0 hover:underline"
+        href={`/${post.slug}/`}
+      >{post.data.title}</a>
+    </h3>
+    <p class="mt-1 max-w-[52ch] text-[.94rem] text-ink-muted">{post.data.description}</p>
+  </div>
+  {post.data.topic && <span class="font-mono text-[.81rem] leading-[1.4] text-ink-muted">{post.data.topic}</span>}
 </article>

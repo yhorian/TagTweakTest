@@ -5,6 +5,8 @@ import Footer from '../components/Footer.astro';
 
 const sent = Astro.url.searchParams.has('sent');
 const error = Astro.url.searchParams.has('error');
+const field = 'w-full rounded-sm border border-border-strong bg-surface-raised px-3 py-2 text-base font-normal';
+const label = 'grid gap-1 text-sm font-semibold';
 ---
 
 <!doctype html>
@@ -12,31 +14,22 @@ const error = Astro.url.searchParams.has('error');
   <head>
     <BaseHead title="Contact" description="Get in touch with Tag Tweak Test" />
   </head>
-  <body>
+  <body class="flex min-h-screen flex-col">
     <Header />
-    <main>
-      <h1 class="mt-4 font-bold text-4xl">Contact Us</h1>
+    <main id="main" tabindex="-1" class="mx-auto w-full max-w-reading flex-1 px-4 pt-12 pb-16 wide:px-8">
+      <h1 class="mb-6 text-3xl leading-tight font-bold tracking-tight wide:text-5xl">Contact us</h1>
       {sent ? (
-        <p class="mt-6">Thanks for reaching out! We'll get back to you soon.</p>
+        <p class="rounded-md border border-success bg-success-soft px-4 py-3">Thanks for reaching out! We'll get back to you soon.</p>
       ) : (
         <>
           {error && (
-            <p class="mt-6 text-red-600">Sorry, something went wrong sending your message. Please try again.</p>
+            <p class="mb-4 rounded-md border border-danger bg-danger-soft px-4 py-3" role="alert">Sorry, something went wrong sending your message. Please try again.</p>
           )}
-          <form action="/api/contact" method="post" class="mt-6 flex flex-col max-w-xl gap-4">
-            <label>
-              <span class="block">Name</span>
-              <input type="text" name="name" required class="border p-2 w-full" />
-            </label>
-            <label>
-              <span class="block">Email</span>
-              <input type="email" name="email" required class="border p-2 w-full" />
-            </label>
-            <label>
-              <span class="block">Message</span>
-              <textarea name="message" required rows="5" class="border p-2 w-full"></textarea>
-            </label>
-            <button type="submit" class="bg-ttt-blue text-white p-2 rounded">Send</button>
+          <form action="/api/contact" method="post" class="grid max-w-[35rem] gap-4">
+            <label class={label}>Name <input class={field} type="text" name="name" autocomplete="name" required /></label>
+            <label class={label}>Email <input class={field} type="email" name="email" autocomplete="email" required /></label>
+            <label class={label}>Message <textarea class={field} name="message" required rows="5"></textarea></label>
+            <button type="submit" class="cursor-pointer justify-self-start rounded-sm bg-accent px-6 py-2 font-semibold text-on-accent hover:bg-accent-strong">Send</button>
           </form>
         </>
       )}

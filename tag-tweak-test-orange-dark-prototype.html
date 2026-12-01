@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tag, Tweak, Test — Dark orange homepage prototype</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #1e1511;
+      --raised: #2b1c16;
+      --on-accent: #2d160d;
+      --ink: #fff3e8;
+      --muted: #d6b7a8;
+      --line: #54372b;
+      --rust: #3f2117;
+      --apricot: #ffae73;
+      --white: #fff4e9;
+      --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 1rem/1.5 "Aptos", "Segoe UI", system-ui, sans-serif; }
+    a { color: inherit; text-underline-offset: .22em; }
+    :focus-visible { outline: 2px solid #ffae73; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .inner { width: min(100% - 4rem, 74rem); margin-inline: auto; }
+    .top, .bottom { background: var(--paper); color: var(--ink); }
+    .top { border-bottom: 1px solid var(--line); }
+    .masthead, .foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+    .masthead { min-height: 4.65rem; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 750; letter-spacing: -.035em; text-decoration: none; }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      aspect-ratio: 1;
+      background: var(--apricot);
+      color: var(--on-accent);
+      font: 800 .86rem/1 var(--mono);
+      border-radius: .3rem;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; }
+    nav a { display: inline-block; padding-block: .35rem; font-size: .9rem; font-weight: 650; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .hero { background: var(--rust); color: var(--white); }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5.25rem); padding-block: clamp(2.6rem, 7vw, 6rem); }
+    .eyebrow { display: flex; align-items: center; gap: .6rem; margin: 0; font: 650 .81rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .hero .eyebrow { color: var(--apricot); }
+    .hero .eyebrow::before { content: ""; width: 1.3rem; height: 1px; background: currentColor; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1 { margin: .95rem 0 1.15rem; font-size: clamp(3rem, 6.4vw, 6.3rem); font-weight: 750; letter-spacing: -.07em; line-height: .92; }
+    h1 span { display: block; color: var(--apricot); }
+    .intro { max-width: 36ch; color: #edcfc0; font-size: clamp(1rem, 1.6vw, 1.2rem); }
+    .feature { min-width: 0; background: var(--raised); color: var(--ink); border-radius: .65rem; overflow: hidden; }
+    .diagram {
+      display: grid;
+      align-content: center;
+      min-height: 10.25rem;
+      gap: .75rem;
+      padding: 1.25rem clamp(.85rem, 3vw, 2.25rem);
+      background: #41261b radial-gradient(#875139 1px, transparent 1px) 0 0 / 14px 14px;
+      border-bottom: 1px solid #64402f;
+    }
+    .diagram figcaption { justify-self: start; background: #41261b; padding-inline: .25rem; font: 650 .78rem/1.4 var(--mono); color: #ffd4b2; }
+    .flow { display: grid; grid-template-columns: 1fr 1.23fr 1fr; align-items: stretch; gap: clamp(.55rem, 2vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
+    .flow li {
+      display: grid;
+      place-content: center;
+      position: relative;
+      min-width: 0;
+      min-height: 3rem;
+      padding: .3rem;
+      border: 1px solid #a67055;
+      border-radius: .24rem;
+      background: var(--raised);
+      text-align: center;
+      font: 700 clamp(.70rem, 1.3vw, .85rem)/1.24 var(--mono);
+    }
+    .flow li + li::before { content: ""; position: absolute; top: 50%; right: 100%; width: clamp(.55rem, 2vw, 1.5rem); height: 1px; background: #bf805d; }
+    .flow li:nth-child(2) { background: var(--apricot); border-color: var(--apricot); color: var(--on-accent); }
+    .flow small { font: inherit; font-weight: 400; margin-top: .22rem; }
+    .feature-copy { padding: clamp(1.1rem, 2.9vw, 2.1rem); }
+    .feature-copy .eyebrow { color: #ffae73; }
+    .feature-copy h2 { margin: .52rem 0 .62rem; max-width: 19ch; font-size: clamp(1.58rem, 3.1vw, 2.55rem); letter-spacing: -.062em; line-height: 1.03; }
+    .feature-copy p + a { display: inline-block; margin-top: .95rem; color: #ffae73; font-weight: 750; }
+    .summary { color: var(--muted); max-width: 52ch; }
+    .library { background: var(--paper); color: var(--ink); }
+    .library .inner { padding-block: clamp(2.15rem, 5.5vw, 4.35rem); }
+    .library-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .85rem 1.25rem; margin-bottom: 1.2rem; }
+    .library h2 { font-size: clamp(2.1rem, 4.2vw, 3.55rem); line-height: 1; letter-spacing: -.075em; }
+    .filters { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .filters button {
+      border: 1px solid #a67055;
+      border-radius: 2rem;
+      padding: .43rem .8rem;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: .875rem;
+      font-weight: 650;
+      line-height: 1.25;
+      cursor: pointer;
+    }
+    .filters button:hover { background: #41261b; }
+    .filters button[aria-pressed="true"] { background: var(--apricot); border-color: var(--apricot); color: var(--on-accent); }
+    .entries { border-top: 1px solid #875139; }
+    .entry {
+      position: relative;
+      display: grid;
+      grid-template-columns: 7.6rem minmax(0, 1fr) max-content;
+      gap: .25rem clamp(.8rem, 2.5vw, 2rem);
+      align-items: baseline;
+      padding: .97rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .entry:hover { background: #2e201a; }
+    .entry h3 { font-size: clamp(1.08rem, 2vw, 1.4rem); letter-spacing: -.034em; line-height: 1.18; }
+    .entry h3 a { text-decoration: none; }
+    .entry h3 a:hover { text-decoration: underline; }
+    .entry h3 a::after { content: ""; position: absolute; inset: 0; }
+    .entry time, .topic { font: 500 .81rem/1.4 var(--mono); color: var(--muted); }
+    .entry .summary { font-size: .94rem; margin-top: .24rem; }
+    .bottom { border-top: 1px solid var(--line); }
+    .foot { min-height: 4.5rem; }
+    .foot p { color: var(--muted); font-size: .83rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .skip:focus { z-index: 1; top: .5rem; left: .5rem; width: auto; height: auto; clip-path: none; padding: .6rem; background: var(--apricot); color: var(--on-accent); }
+    @media (max-width: 42rem) {
+      .inner { width: calc(100% - 2rem); }
+      .hero-grid { grid-template-columns: 1fr; gap: 1.65rem; }
+      .entry { grid-template-columns: minmax(0, 1fr) max-content; }
+      .entry .entry-copy { grid-column: 1 / -1; grid-row: 2; }
+    }
+    @media (max-width: 24rem) {
+      nav { gap: .1rem .75rem; }
+      .masthead { padding-block: .5rem; }
+      .masthead, .foot { flex-wrap: wrap; column-gap: .75rem; }
+      .foot { padding-block: .75rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip sr-only" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="inner masthead">
+      <a class="brand" href="#main" aria-label="Tag, Tweak, Test home"><span class="mark" aria-hidden="true">&lt;/&gt;</span>Tag, Tweak, Test</a>
+      <nav aria-label="Main">
+        <a href="#articles">Articles</a>
+        <a href="https://tagtweaktest.com/about">About</a>
+        <a href="https://tagtweaktest.com/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="inner hero-grid">
+        <div>
+          <p class="eyebrow">Digital measurement</p>
+          <h1 id="hero-title">Better tracking<span>starts here.</span></h1>
+          <p class="intro">Practical guides to tag management, web analytics and debugging what happens in the browser.</p>
+        </div>
+        <article class="feature">
+          <figure class="diagram">
+            <figcaption>First-party request path</figcaption>
+            <ol class="flow" role="list">
+              <li>Browser</li>
+              <li>CloudFront<small>/metrics/</small></li>
+              <li>fps.goog</li>
+            </ol>
+          </figure>
+          <div class="feature-copy">
+            <p class="eyebrow">Featured guide</p>
+            <h2>Google Tag Gateway setup for developers</h2>
+            <p class="summary">See why the full request path matters when you route Google tags through CloudFront.</p>
+            <a href="https://tagtweaktest.com/google-tag-gateway-cloudfront/" aria-label="Read the Google Tag Gateway setup guide">Read the guide</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="library" id="articles" aria-labelledby="articles-title">
+      <div class="inner">
+        <div class="library-head">
+          <h2 id="articles-title">Article index</h2>
+          <div class="filters" role="group" aria-label="Filter articles by topic" hidden>
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="tagging" aria-pressed="false">Tagging</button>
+            <button type="button" data-filter="analytics" aria-pressed="false">Analytics</button>
+            <button type="button" data-filter="updates" aria-pressed="false">Site updates</button>
+          </div>
+        </div>
+        <p class="sr-only" role="status" id="filter-status"></p>
+        <div class="entries">
+          <article class="entry" data-topic="tagging">
+            <time datetime="2026-10-09">09 Oct 2026</time>
+            <div class="entry-copy">
+              <h3><a href="https://tagtweaktest.com/google-tag-gateway-cloudfront/">Google Tag Gateway setup for developers</a></h3>
+              <p class="summary">Route Google tags through a first-party path on CloudFront.</p>
+            </div>
+            <span class="topic">Tagging</span>
+          </article>
+          <article class="entry" data-topic="updates">
+            <time datetime="2025-10-29">29 Oct 2025</time>
+            <div class="entry-copy">
+              <h3><a href="https://tagtweaktest.com/cardiff-marketing/">Introducing Cardiff.marketing</a></h3>
+              <p class="summary">A sister site with practical tips for marketing websites.</p>
+            </div>
+            <span class="topic">Site updates</span>
+          </article>
+          <article class="entry" data-topic="tagging">
+            <time datetime="2025-03-01">01 Mar 2025</time>
+            <div class="entry-copy">
+              <h3><a href="https://tagtweaktest.com/tracking-browser-actions/">Track reloads and back/forward navigation</a></h3>
+              <p class="summary">Identify browser navigation types with the Performance API.</p>
+            </div>
+            <span class="topic">Tagging</span>
+          </article>
+          <article class="entry" data-topic="tagging">
+            <time datetime="2025-02-07">07 Feb 2025</time>
+            <div class="entry-copy">
+              <h3><a href="https://tagtweaktest.com/youtube-shadowdom-tracking/">Track YouTube embeds inside a shadow DOM</a></h3>
+              <p class="summary">Track iframe events when the player sits inside a web component.</p>
+            </div>
+            <span class="topic">Tagging</span>
+          </article>
+          <article class="entry" data-topic="analytics">
+            <time datetime="2024-04-21">21 Apr 2024</time>
+            <div class="entry-copy">
+              <h3><a href="https://tagtweaktest.com/tracking-a4t/">Client reporting with Analytics for Target</a></h3>
+              <p class="summary">Understand how Adobe Target activity data reaches Adobe Analytics.</p>
+            </div>
+            <span class="topic">Analytics</span>
+          </article>
+          <article class="entry" data-topic="analytics">
+            <time datetime="2024-04-21">21 Apr 2024</time>
+            <div class="entry-copy">
+              <h3><a href="https://tagtweaktest.com/tips-for-aa/">Copy pageName into a prop in Adobe Analytics</a></h3>
+              <p class="summary">Use a dynamic variable to copy the page name into a prop.</p>
+            </div>
+            <span class="topic">Analytics</span>
+          </article>
+          <article class="entry" data-topic="analytics">
+            <time datetime="2024-04-19">19 Apr 2024</time>
+            <div class="entry-copy">
+              <h3><a href="https://tagtweaktest.com/enriching-search-events-ga4/">Enriching GA4 search events</a></h3>
+              <p class="summary">Capture more context when visitors search your site.</p>
+            </div>
+            <span class="topic">Analytics</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bottom">
+    <div class="inner foot">
+      <p>Tag, Tweak, Test · Dark orange homepage prototype</p>
+      <nav aria-label="Footer"><a href="https://tagtweaktest.com/rss.xml">RSS feed</a></nav>
+    </div>
+  </footer>
+  <script>
+    const filters = document.querySelector('.filters');
+    const buttons = filters.querySelectorAll('button');
+    const articles = document.querySelectorAll('.entry');
+    const status = document.querySelector('#filter-status');
+
+    filters.addEventListener('click', (event) => {
+      const selected = event.target.closest('button[data-filter]');
+      if (!selected) return;
+
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button === selected));
+      }
+      let visible = 0;
+      for (const article of articles) {
+        article.hidden = selected.dataset.filter !== 'all'
+          && article.dataset.topic !== selected.dataset.filter;
+        if (!article.hidden) visible++;
+      }
+      status.textContent = `${visible} ${visible === 1 ? 'article' : 'articles'} shown`;
+    });
+    filters.hidden = false;
+  </script>
+</body>
+</html>

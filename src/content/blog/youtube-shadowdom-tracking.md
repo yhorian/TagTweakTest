@@ -1,6 +1,7 @@
 ---
-title: 'How to track YouTube iframes inside a Shadow DOM'
-description: 'This is a guide on how to track YouTube iframes, where the iframe is not a direct child of the Shadow DOM root.'
+title: 'Track YouTube embeds inside a shadow DOM'
+description: 'Track iframe events when the player sits inside a web component.'
+topic: 'Tagging'
 pubDate: 'Feb 07 2025'
 ---
 

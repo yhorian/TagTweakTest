@@ -1,6 +1,7 @@
 ---
-title: "Client reporting for A4T - Adobe Analytics for Target"
-description: "A4T is Adobe's target-analytics connection."
+title: 'Client reporting with Analytics for Target'
+description: 'Understand how Adobe Target activity data reaches Adobe Analytics.'
+topic: 'Analytics'
 pubDate: "21 April 2024"
 ---
 

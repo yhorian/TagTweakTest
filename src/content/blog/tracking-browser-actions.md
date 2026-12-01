@@ -1,7 +1,8 @@
 
 ---
-title: 'Track browser actions: Reload/refresh, backwards, forwards'
-description: 'With the performance API, you can track browser actions such as reloads, forwards and backwards.'
+title: 'Track reloads and back/forward navigation'
+description: 'Identify browser navigation types with the Performance API.'
+topic: 'Tagging'
 pubDate: 'Mar 01 2025'
 ---
 

@@ -1,10 +1,9 @@
 ---
-title: "Client reporting for A4T - Adobe Analytics for Target"
-description: "A4T is Adobe's target-analytics connection."
+title: 'Copy pageName into a prop in Adobe Analytics'
+description: 'Use a dynamic variable to copy the page name into a prop.'
+topic: 'Analytics'
 pubDate: "21 April 2024"
 ---
-
-# Tips for Adobe Analytics
 
 ``` js
 s.prop3 = "D=pageName";

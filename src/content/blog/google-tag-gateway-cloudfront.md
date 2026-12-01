@@ -2,6 +2,7 @@
 title: 'Google Tag Gateway setup for developers'
 description: 'What the official guides skip: the path you send to fps.goog is the return path. Notes from setting up five tags on one CloudFront distribution, with Lambda and Cloudflare Worker sketches.'
 pubDate: 'Oct 9 2026'
+topic: 'Tagging'
 ---
 
 ## Why this article exists

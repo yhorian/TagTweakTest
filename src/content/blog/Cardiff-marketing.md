@@ -1,6 +1,7 @@
 ---
-title: 'Cardiff.marketing - great for tips!'
-description: 'A sister site, that has a few tips for your marketing sites.'
+title: 'Introducing Cardiff.marketing'
+description: 'A sister site with practical tips for marketing websites.'
+topic: 'Site updates'
 pubDate: 'Oct 29 2025'
 ---
 

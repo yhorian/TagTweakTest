@@ -1,6 +1,7 @@
 ---
-title: 'Enriching GA4 Search Events'
-description: 'Working with GA4 on search events and trying to add more context to them'
+title: 'Enriching GA4 search events'
+description: 'Capture more context when visitors search your site.'
+topic: 'Analytics'
 pubDate: '19 April 2024'
 ---
 

@@ -1,28 +1,8 @@
----
-const today = new Date();
----
-
-<footer>
-	&copy; {today.getFullYear()} Liam Martin. All rights reserved.
+<footer class="border-t border-border bg-surface text-ink-muted">
+  <div class="mx-auto flex min-h-[4.5rem] max-w-site flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-3 wide:px-8">
+    <p class="text-[.83rem]">&copy; {new Date().getFullYear()} Liam Martin. All rights reserved.</p>
+    <nav aria-label="Footer">
+      <a class="inline-block py-1.5 text-[.9rem] font-semibold text-ink no-underline hover:underline" href="/rss.xml">RSS feed</a>
+    </nav>
+  </div>
 </footer>
-<style>
-	footer {
-		padding: 2em 1em 6em 1em;
-		background: linear-gradient(var(--gray-gradient)) no-repeat;
-		color: rgb(var(--gray));
-		text-align: center;
-	}
-	.social-links {
-		display: flex;
-		justify-content: center;
-		gap: 1em;
-		margin-top: 1em;
-	}
-	.social-links a {
-		text-decoration: none;
-		color: rgb(var(--gray));
-	}
-	.social-links a:hover {
-		color: rgb(var(--gray-dark));
-	}
-</style>
