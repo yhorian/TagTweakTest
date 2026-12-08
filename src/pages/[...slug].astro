@@ -13,9 +13,9 @@ export async function getStaticPaths() {
 }
 
 const post = Astro.props as CollectionEntry<'blog'>;
-const { Content } = await post.render();
+const { Content, remarkPluginFrontmatter } = await post.render();
 ---
 
-<BlogPost {...post.data}>
+<BlogPost {...post.data} readingMinutes={remarkPluginFrontmatter.readingMinutes}>
         <Content />
 </BlogPost>
