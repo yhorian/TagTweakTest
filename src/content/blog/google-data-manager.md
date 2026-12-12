@@ -1,6 +1,6 @@
 ---
 title: 'Google Data Manager: one pipe for Ads, Floodlight and GA4 conversions'
-description: 'Notes from moving a set of server-side Floodlight pixels onto the Data Manager API: linking products into Google Ads, every way to import, the minimum each import needs, and why sending the same conversion from several sources with one transaction ID is a good idea.'
+description: 'Moving server-side Floodlight pixels onto the Data Manager API: product links, import options, what each import needs, and why to share one transaction ID.'
 pubDate: 'Dec 1 2026'
 topic: 'Analytics'
 ---

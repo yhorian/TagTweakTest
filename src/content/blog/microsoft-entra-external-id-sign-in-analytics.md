@@ -1,6 +1,6 @@
 ---
 title: 'Better tracking with custom code on newer Entra ID implementations'
-description: 'Microsoft’s custom JavaScript preview makes hosted sign-in pages step-aware. Here’s what those signals can tell you, what the app still needs to measure, and where to be careful.'
+description: 'Microsoft’s custom JavaScript preview makes hosted sign-in pages step-aware. What those signals show, what the app must still measure, and where to be careful.'
 pubDate: 'Dec 8 2026'
 topic: 'Analytics'
 ---

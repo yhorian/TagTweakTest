@@ -7,6 +7,12 @@ const sent = Astro.url.searchParams.has('sent');
 const error = Astro.url.searchParams.has('error');
 const field = 'w-full rounded-sm border border-border-strong bg-surface-raised px-3 py-2 text-base font-normal';
 const label = 'grid gap-1 text-sm font-semibold';
+// Error copy lives here for both paths: rendered by the server without JS, shown by the script with JS.
+const errors = {
+  noScript: "Your message wasn't sent because of a problem on our side, and the form couldn't keep what you typed. Please write it again and resend in a few minutes.",
+  server: "Your message wasn't sent because of a problem on our side. What you typed is still in the form, so please try again in a few minutes.",
+  network: "Your message wasn't sent because the connection dropped. What you typed is still in the form, so check your connection and try again.",
+};
 ---
 
 <!doctype html>
@@ -17,23 +23,73 @@ const label = 'grid gap-1 text-sm font-semibold';
   <body class="flex min-h-screen flex-col">
     <Header />
     <main id="main" tabindex="-1" class="mx-auto w-full max-w-reading flex-1 px-4 pt-12 pb-16 wide:px-8">
-      <h1 class="mb-6 text-3xl leading-tight font-bold tracking-tight wide:text-5xl">Contact us</h1>
-      {sent ? (
-        <p class="rounded-md border border-success bg-success-soft px-4 py-3">Thanks for reaching out! We'll get back to you soon.</p>
-      ) : (
-        <>
-          {error && (
-            <p class="mb-4 rounded-md border border-danger bg-danger-soft px-4 py-3" role="alert">Sorry, something went wrong sending your message. Please try again.</p>
-          )}
-          <form action="/api/contact" method="post" class="grid max-w-[35rem] gap-4">
+      <h1 class="mb-6 text-3xl leading-tight font-bold tracking-tight text-balance wide:text-5xl">Contact us</h1>
+      <div id="contact-success" class="rounded-md border border-success bg-success-soft px-4 py-3" role="status" tabindex="-1" hidden={!sent}>
+        <p>Thanks, your message has been sent.</p>
+        <p class="mt-2"><a class="font-semibold underline" href="/#articles">Back to the articles</a></p>
+      </div>
+      {!sent && (
+        <div id="contact-compose">
+          <p class="mb-6 max-w-[35rem] text-pretty text-ink-muted">
+            Send a question about an article, a correction, or a tagging or analytics problem you'd like to see covered. All fields are required.
+          </p>
+          <form id="contact-form" action="/api/contact" method="post" class="grid max-w-[35rem] gap-4">
             <label class={label}>Name <input class={field} type="text" name="name" autocomplete="name" required /></label>
-            <label class={label}>Email <input class={field} type="email" name="email" autocomplete="email" required /></label>
+            <label class={label}>Email <input class={field} type="email" name="email" autocomplete="email" spellcheck="false" required /></label>
             <label class={label}>Message <textarea class={field} name="message" required rows="5"></textarea></label>
-            <button type="submit" class="cursor-pointer justify-self-start rounded-sm bg-accent px-6 py-2 font-semibold text-on-accent hover:bg-accent-strong">Send</button>
+            <div class="grid justify-items-start gap-3">
+              <button type="submit" class="min-h-11 cursor-pointer rounded-sm bg-accent px-6 py-2 font-semibold text-on-accent hover:bg-accent-strong aria-disabled:cursor-progress">Send message</button>
+              <p id="contact-error" class="[&:not(:empty)]:rounded-md [&:not(:empty)]:border [&:not(:empty)]:border-danger [&:not(:empty)]:bg-danger-soft [&:not(:empty)]:px-4 [&:not(:empty)]:py-3" role="alert">{error && errors.noScript}</p>
+            </div>
           </form>
-        </>
+        </div>
       )}
     </main>
     <Footer />
+    <script define:vars={{ errors }}>
+      // Progressive enhancement: without JS the form posts normally and the API redirects back.
+      const form = document.querySelector('#contact-form');
+      const button = form?.querySelector('button[type="submit"]');
+      const alert = document.querySelector('#contact-error');
+      const success = document.querySelector('#contact-success');
+      let sending = false;
+
+      if (form && button && alert && success) {
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          if (sending) return;
+          sending = true;
+          const idle = button.textContent;
+          button.setAttribute('aria-disabled', 'true');
+          button.textContent = 'Sending…';
+          alert.textContent = '';
+
+          let outcome = 'server';
+          try {
+            const response = await fetch(form.action, {
+              method: 'POST',
+              body: new FormData(form),
+              headers: { Accept: 'application/json' },
+            });
+            const data = await response.json().catch(() => null);
+            if (response.ok && data?.ok) outcome = 'sent';
+          } catch {
+            outcome = 'network';
+          }
+
+          if (outcome === 'sent') {
+            document.querySelector('#contact-compose')?.remove();
+            success.hidden = false;
+            success.focus();
+            return;
+          }
+          // Keep the typed values, explain what happened and let the reader retry.
+          alert.textContent = errors[outcome];
+          button.removeAttribute('aria-disabled');
+          button.textContent = idle;
+          sending = false;
+        });
+      }
+    </script>
   </body>
 </html>

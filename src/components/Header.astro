@@ -1,27 +1,31 @@
 ---
-const links = [
-  { label: 'Articles', href: '/#articles' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
-];
+import { getCollection } from 'astro:content';
+
 const current = Astro.url.pathname.replace(/\/$/, '');
+const onArticle = (await getCollection('blog')).some(({ slug }) => `/${slug}` === current);
+const links = [
+  // Articles is the current section on the index (page) and inside any article (true).
+  { label: 'Articles', href: current ? '/#articles' : '#articles', current: !current ? 'page' : onArticle ? 'true' : undefined },
+  { label: 'About', href: '/about', current: current === '/about' ? 'page' : undefined },
+  { label: 'Contact', href: '/contact', current: current === '/contact' ? 'page' : undefined },
+];
 ---
 
 <a class="sr-only z-10 rounded bg-surface-raised p-2 font-semibold text-ink focus:not-sr-only focus:absolute focus:top-2 focus:left-2" href="#main">
   Skip to content
 </a>
 <header class="border-b border-border bg-surface text-ink">
-  <div class="mx-auto flex min-h-[4.65rem] max-w-site flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2 wide:px-8">
-    <a class="inline-flex items-center gap-2.5 font-[750] tracking-[-.035em] text-ink no-underline" href="/" aria-label="Tag, Tweak, Test home">
+  <div class="mx-auto flex min-h-[4.65rem] max-w-site flex-wrap items-center justify-between gap-x-3 px-4 py-1.5 wide:px-8">
+    <a class="inline-flex min-h-11 items-center gap-2.5 font-[750] tracking-[-.035em] text-ink no-underline" href="/" aria-label="Tag, Tweak, Test home">
       <span class="grid size-8 place-items-center rounded-[.3rem] bg-selected font-mono text-sm font-extrabold text-selected-ink" aria-hidden="true">&lt;/&gt;</span>
       Tag, Tweak, Test
     </a>
-    <nav class="flex flex-wrap gap-x-3 gap-y-1 min-[24rem]:gap-x-6" aria-label="Main">
+    <nav class="flex flex-wrap gap-x-3 min-[24rem]:gap-x-6" aria-label="Main">
       {links.map((l) => (
         <a
-          class="inline-block py-1.5 text-[.9rem] font-semibold text-ink no-underline hover:underline aria-[current=page]:underline"
-          href={!current && l.href === '/#articles' ? '#articles' : l.href}
-          aria-current={l.href === current ? 'page' : undefined}
+          class="inline-flex min-h-11 items-center text-[.9rem] font-semibold text-ink no-underline underline-offset-[.45em] hover:underline aria-[current]:underline aria-[current]:decoration-accent aria-[current]:decoration-[3px]"
+          href={l.href}
+          aria-current={l.current}
         >{l.label}</a>
       ))}
     </nav>

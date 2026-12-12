@@ -4,18 +4,36 @@ import BlogPost from '../layouts/BlogPost.astro';
 
 export const prerender = true;
 
+type Post = CollectionEntry<'blog'>;
+
 export async function getStaticPaths() {
         const posts = await getCollection('blog');
-        return posts.map((post) => ({
-                params: { slug: post.slug },
-                props: post,
-        }));
+        // Slug breaks ties between posts published on the same day.
+        const ordered = [...posts]
+                .sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf() || a.slug.localeCompare(b.slug));
+        return posts.map((post) => {
+                const i = ordered.indexOf(post);
+                return {
+                        params: { slug: post.slug },
+                        props: {
+                                post,
+                                older: i > 0 ? ordered[i - 1] : undefined,
+                                newer: i >= 0 ? ordered[i + 1] : undefined,
+                        },
+                };
+        });
 }
 
-const post = Astro.props as CollectionEntry<'blog'>;
-const { Content, remarkPluginFrontmatter } = await post.render();
+const { post, older, newer } = Astro.props as { post: Post; older?: Post; newer?: Post };
+const { Content, headings, remarkPluginFrontmatter } = await post.render();
 ---
 
-<BlogPost {...post.data} readingMinutes={remarkPluginFrontmatter.readingMinutes}>
+<BlogPost
+        {...post.data}
+        readingMinutes={remarkPluginFrontmatter.readingMinutes}
+        headings={headings}
+        older={older}
+        newer={newer}
+>
         <Content />
 </BlogPost>

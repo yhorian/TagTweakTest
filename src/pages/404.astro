@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import PostCard from '../components/PostCard.astro';
+
+export const prerender = true;
+
+const newest = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<Page title="Page not found" description="There's no page at this address.">
+  <p class="text-lg leading-relaxed">
+    There's no page at this address. It may have moved, or the link may have a typo.
+  </p>
+  <p class="mt-4"><a class="font-bold underline" href="/">Go to the homepage</a></p>
+  <section class="mt-12" aria-labelledby="newest-articles">
+    <h2 id="newest-articles" class="mb-4 text-2xl leading-tight font-bold tracking-[-.03em]">Newest articles</h2>
+    <div class="border-t border-border-strong">
+      {newest.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+</Page>

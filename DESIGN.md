@@ -11,7 +11,7 @@ Reserve orange for the headline accent, links, focus and selected controls. Warm
 | Role | Light | Dark |
 | --- | --- | --- |
 | Page background | `#FFF6EB` | `#1E1511` |
-| Featured card | `#FFF6EB` | `#2B1C16` |
+| Featured card (`surface-featured`) | `#FFF6EB` | `#573426` |
 | Primary text | `#321C14` | `#FFF3E8` |
 | Secondary text | `#694B40` | `#D6B7A8` |
 | Hero background | `#812D12` | `#3F2117` |
@@ -20,9 +20,14 @@ Reserve orange for the headline accent, links, focus and selected controls. Warm
 | Links on content surfaces | `#8D3210` | `#FFAE73` |
 | Focus ring | `#9C3B15` | `#FFAE73` |
 | Selected filter fill and text | `#812D12` / `#FFFAF4` | `#FFAE73` / `#2D160D` |
-| Diagram background | `#FFDFC1` | `#41261B` |
+| Diagram background | `#FFDFC1` | `#2A1710` |
+| Diagram border | `#DDA780` | `#7D4F39` |
 | Article dividers | `#E4C6B2` | `#54372B` |
-| Article row hover | `#FFEAD9` | `#2E201A` |
+| Article row hover, table zebra rows | `#FFEAD9` | `#2E201A` |
+| Table header row | `#FFDFC1` | `#41261B` |
+| Code block background | `#FFFAF4` | `#221610` |
+
+In dark mode the featured card sits one clear step above the hero (1.34:1) and the diagram is a darker well inside it, so hero, card and diagram stay distinct. Secondary text keeps at least 5.8:1 and links 6:1 on the dark card. Code uses the Shiki themes `github-light-high-contrast` and `github-dark-default`, which keep every token, comments included, at 4.5:1 or more on the code background.
 
 ## Type and layout
 
@@ -42,5 +47,6 @@ Reserve orange for the headline accent, links, focus and selected controls. Warm
 ## Astro implementation
 
 - Theme values live in [global.css](src/styles/global.css). Tailwind utilities use semantic names such as `bg-surface`, `text-ink-muted` and `bg-selected`. The same classes apply in both themes. The browser's colour scheme preference selects the palette.
-- The [homepage](src/pages/index.astro) uses the Astro blog collection. The featured guide is pinned to Google Tag Gateway. The index uses each article's optional `topic` frontmatter. Articles without a topic appear under All.
-- The shared masthead and footer carry the theme across the article, About and Contact pages. Keep long-form content within the reading width and allow code blocks and wide tables to scroll within that column.
+- The [homepage](src/pages/index.astro) uses the Astro blog collection. The featured guide is the post with `featured: true` in its frontmatter (optional `featuredBlurb`), falling back to the newest post. The request-path diagram only renders for the Google Tag Gateway article. The index uses each article's optional `topic` frontmatter. Articles without a topic appear under All.
+- The shared masthead and footer carry the theme across the article, About and Contact pages. Keep long-form content within the reading width. Paragraphs, lists and headings stop at `66ch` (about 65 to 75 characters a line), while code blocks and tables use the full column.
+- Code blocks and wide tables scroll within that column. A local rehype plugin ([rehype-table-scroll](src/plugins/rehype-table-scroll.mjs)) wraps each article table in a focusable, labelled scroll region. Shiki already makes code blocks focusable. Edge shadows show which side has more content. They use scroll-state container queries, with a scroll-driven animation fallback and a background-attachment fallback after that.

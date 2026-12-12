@@ -1,16 +1,20 @@
 ---
-import Layout from '../layouts/BlogPost.astro';
+import Page from '../layouts/Page.astro';
 ---
 
-<Layout
+<Page
 	title="About Tag, Tweak, Test"
-	description="Quick summary of who we are and what we do"
-	pubDate={new Date('June 01 2025')}
+	description="Who writes Tag, Tweak, Test and what it covers."
 >
-	<p>
-		This site is designed to be a guide to your marketing tech stack. We're here to make things easier, cheaper, and clearer for digital marketers, data analysts, and web developers.
-	</p>
-	<p>
-		If you have a specific question about a topic, feel free to get in touch. We're happy to help! Because our content is based on solving common problems, you could inspire the next big article with your issue.
-	</p>
-</Layout>
+	<div class="ttt-prose text-lg leading-relaxed">
+		<p>
+			Tag, Tweak, Test is written by Liam Martin. It's a guide to your marketing tech stack, with practical notes on tag management, web analytics and debugging what happens in the browser. The aim is to make tracking easier, cheaper and clearer for digital marketers, data analysts and web developers.
+		</p>
+		<p>
+			If you have a specific question about a topic, <a href="/contact">get in touch</a>. I'm happy to help. The articles start from common problems, so your question could inspire the next one.
+		</p>
+		<p>
+			New articles are announced on the <a href="/rss.xml">RSS feed</a>.
+		</p>
+	</div>
+</Page>

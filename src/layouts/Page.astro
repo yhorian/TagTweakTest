@@ -1,0 +1,29 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+<!-- Undated pages (About, 404): shared header and footer, title, reading width. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={title} description={description} />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <Header />
+    <main id="main" tabindex="-1" class="mx-auto w-full max-w-reading flex-1 px-4 pt-12 pb-16 wide:px-8">
+      <h1 class="mb-8 border-b border-border pb-6 text-3xl leading-tight font-bold tracking-tight text-balance wide:text-5xl">
+        {title}
+      </h1>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

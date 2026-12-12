@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
+import rehypeTableScroll from './src/plugins/rehype-table-scroll.mjs';
 
 const wordSegmenter = new Intl.Segmenter('en', { granularity: 'word' });
 const wordsPerMinute = 225;
@@ -25,7 +26,17 @@ export default defineConfig({
   site: 'https://tagtweaktest.com',
   output: 'server',
   adapter: cloudflare(),
-  markdown: { remarkPlugins: [remarkReadingTime] },
+  markdown: {
+    remarkPlugins: [remarkReadingTime],
+    // MDX inherits these (extendMarkdownConfig defaults to true).
+    rehypePlugins: [rehypeTableScroll],
+    // Both themes keep every token at 4.5:1 or more on the warm code surfaces.
+    // defaultColor: false emits only --shiki-light / --shiki-dark vars; global.css picks one per scheme.
+    shikiConfig: {
+      themes: { light: 'github-light-high-contrast', dark: 'github-dark-default' },
+      defaultColor: false
+    }
+  },
   integrations: [mdx(), sitemap()],
   vite: { plugins: [tailwindcss()] }
 });

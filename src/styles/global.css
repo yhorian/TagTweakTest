@@ -8,6 +8,7 @@
 
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
+  --color-surface-featured: var(--surface-featured);
   --color-surface-sunken: var(--surface-sunken);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
@@ -35,7 +36,7 @@
   --color-success-soft: var(--success-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
-  --container-site: 78rem;
+  --container-site: 74rem;
   --container-reading: 49rem;
   --breakpoint-wide: 42rem;
 }
@@ -44,6 +45,7 @@
   color-scheme: light;
   --surface: #fff6eb;
   --surface-raised: #fff6eb;
+  --surface-featured: #fff6eb;
   --surface-sunken: #fffaf4;
   --ink: #321c14;
   --ink-muted: #694b40;
@@ -73,6 +75,7 @@
   --warning-soft: #fdf3dc;
   --danger: #b3261e;
   --danger-soft: #fdeceb;
+  --scroll-shadow: rgb(50 28 20 / .22);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -80,6 +83,8 @@
     color-scheme: dark;
     --surface: #1e1511;
     --surface-raised: #2b1c16;
+    /* Lighter than --hero (1.34:1) so the featured card lifts off it. */
+    --surface-featured: #573426;
     --surface-sunken: #221610;
     --ink: #fff3e8;
     --ink-muted: #d6b7a8;
@@ -94,9 +99,10 @@
     --hero-ink: #fff4e9;
     --hero-highlight: #ffae73;
     --hero-muted: #edcfc0;
-    --diagram: #41261b;
+    /* A darker well inside the lighter featured card. */
+    --diagram: #2a1710;
     --diagram-dot: #875139;
-    --diagram-border: #64402f;
+    --diagram-border: #7d4f39;
     --diagram-ink: #ffd4b2;
     --diagram-line: #bf805d;
     --diagram-selected-ink: var(--selected-ink);
@@ -109,6 +115,7 @@
     --warning-soft: #2b2210;
     --danger: #ff9a91;
     --danger-soft: #33161a;
+    --scroll-shadow: rgb(0 0 0 / .55);
   }
 }
 
@@ -125,6 +132,14 @@
     outline: 2px solid var(--focus);
     outline-offset: 4px;
   }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p, li, blockquote {
+    text-wrap: pretty;
+  }
 }
 
 @layer components {
@@ -135,6 +150,10 @@
 
   .ttt-prose h1 {
     @apply text-3xl leading-tight font-semibold;
+  }
+
+  .ttt-prose :is(h2, h3) {
+    scroll-margin-top: 1.5rem;
   }
 
   .ttt-prose h2 {
@@ -173,20 +192,49 @@
     @apply rounded-sm border border-border bg-surface-sunken px-1 font-mono text-[.88em] break-words;
   }
 
+  /* Keep running text near 65-75 characters per line; code and tables use the full column. */
+  .ttt-prose > :is(p, ul, ol, blockquote, h2, h3, h4) {
+    max-inline-size: 66ch;
+  }
+
   .ttt-prose pre {
-    @apply overflow-x-auto rounded-md border border-border p-4 text-sm;
+    @apply rounded-md border border-border p-4 text-sm;
+    --scroll-bg: var(--surface-sunken);
+    background-color: var(--scroll-bg);
+  }
+
+  /* Shiki emits only --shiki-light / --shiki-dark (shikiConfig.defaultColor: false). */
+  .astro-code, .astro-code span {
+    color: var(--shiki-light);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .astro-code, .astro-code span {
+      color: var(--shiki-dark);
+    }
+  }
+
+  /* Wrapper added by src/plugins/rehype-table-scroll.mjs. */
+  .ttt-prose .table-scroll {
+    @apply rounded-md border border-border;
+    --scroll-bg: var(--surface);
   }
 
   .ttt-prose table {
-    @apply block w-full overflow-x-auto rounded-md border border-border text-sm leading-relaxed;
+    @apply w-full text-sm leading-relaxed;
   }
 
   .ttt-prose th, .ttt-prose td {
     @apply border-b border-border px-3 py-2 text-left align-top;
   }
 
+  /* Stop columns squeezing to a word per line; the region scrolls instead. */
+  .ttt-prose td:not(.num) {
+    min-inline-size: 8rem;
+  }
+
   .ttt-prose th {
-    @apply bg-surface-raised font-semibold;
+    @apply bg-accent-soft font-semibold;
   }
 
   .ttt-prose tbody tr:last-child td {
@@ -194,7 +242,92 @@
   }
 
   .ttt-prose tbody tr:nth-child(even) {
-    @apply bg-surface-sunken;
+    @apply bg-row-hover;
+  }
+
+  /* Scroll affordance for wide tables and code: an edge shadow shows on each side
+     that has more content. The child and both pseudo-elements share one grid cell,
+     and the pseudo-elements stick to the scrollport edges. */
+  .ttt-prose :is(.table-scroll, pre) {
+    display: grid;
+    overflow-x: auto;
+    container-type: scroll-state;
+  }
+
+  .ttt-prose :is(.table-scroll, pre) > * {
+    grid-area: 1 / 1;
+  }
+
+  .ttt-prose :is(.table-scroll, pre)::before,
+  .ttt-prose :is(.table-scroll, pre)::after {
+    content: "";
+    grid-area: 1 / 1;
+    position: sticky;
+    z-index: 1;
+    inline-size: .75rem;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+
+  .ttt-prose :is(.table-scroll, pre)::before {
+    justify-self: start;
+    inset-inline-start: 0;
+    background: radial-gradient(farthest-side at 0 50%, var(--scroll-shadow), transparent);
+  }
+
+  .ttt-prose :is(.table-scroll, pre)::after {
+    justify-self: end;
+    inset-inline-end: 0;
+    background: radial-gradient(farthest-side at 100% 50%, var(--scroll-shadow), transparent);
+  }
+
+  /* Cover the pre's block padding too. */
+  .ttt-prose pre::before, .ttt-prose pre::after {
+    margin-block: -1rem;
+  }
+
+  @container scroll-state(scrollable: inline-start) {
+    .ttt-prose :is(.table-scroll, pre)::before {
+      opacity: 1;
+    }
+  }
+
+  @container scroll-state(scrollable: inline-end) {
+    .ttt-prose :is(.table-scroll, pre)::after {
+      opacity: 1;
+    }
+  }
+
+  /* Fallback 1: no scroll-state queries, so fade the shadows in with a scroll-driven animation. */
+  @supports not (container-type: scroll-state) {
+    .ttt-prose :is(.table-scroll, pre)::before,
+    .ttt-prose :is(.table-scroll, pre)::after {
+      animation: ttt-show-shadow linear both;
+      animation-timeline: scroll(inline);
+    }
+
+    .ttt-prose :is(.table-scroll, pre)::before {
+      animation-range: 0 2rem;
+    }
+
+    .ttt-prose :is(.table-scroll, pre)::after {
+      animation-direction: reverse;
+      animation-range: calc(100% - 2rem) 100%;
+    }
+  }
+
+  /* Fallback 2: neither feature, so use scrolling background covers over fixed shadows.
+     Opaque header and zebra cells hide these shadows on tables; the scrollbar remains the cue. */
+  @supports not ((container-type: scroll-state) or (animation-timeline: scroll())) {
+    .ttt-prose :is(.table-scroll, pre) {
+      background:
+        linear-gradient(to right, var(--scroll-bg) 30%, transparent) left / 2.5rem 100% no-repeat local,
+        linear-gradient(to left, var(--scroll-bg) 30%, transparent) right / 2.5rem 100% no-repeat local,
+        radial-gradient(farthest-side at 0 50%, var(--scroll-shadow), transparent) left / .75rem 100% no-repeat,
+        radial-gradient(farthest-side at 100% 50%, var(--scroll-shadow), transparent) right / .75rem 100% no-repeat,
+        var(--scroll-bg);
+    }
   }
 
   .ttt-prose :is(td, th).num {
@@ -221,4 +354,10 @@
   .ttt-callout-tip { background: var(--success-soft); border-color: var(--success); }
   .ttt-callout-warning { background: var(--warning-soft); border-color: var(--warning); }
   .ttt-callout-danger { background: var(--danger-soft); border-color: var(--danger); }
+}
+
+@keyframes ttt-show-shadow {
+  to {
+    opacity: 1;
+  }
 }

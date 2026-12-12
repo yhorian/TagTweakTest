@@ -4,9 +4,10 @@ import FormattedDate from './FormattedDate.astro';
 
 interface Props {
   post: CollectionEntry<'blog'>;
+  featured?: boolean;
 }
 
-const { post } = Astro.props as Props;
+const { post, featured = false } = Astro.props as Props;
 ---
 
 <article
@@ -23,5 +24,8 @@ const { post } = Astro.props as Props;
     </h3>
     <p class="mt-1 max-w-[52ch] text-[.94rem] text-ink-muted">{post.data.description}</p>
   </div>
-  {post.data.topic && <span class="font-mono text-[.81rem] leading-[1.4] text-ink-muted">{post.data.topic}</span>}
+  <p class="flex flex-col items-end gap-0.5 font-mono text-[.81rem] leading-[1.4] text-ink-muted">
+    {featured && <span class="text-link">Featured</span>}
+    {post.data.topic && <span>{post.data.topic}</span>}
+  </p>
 </article>

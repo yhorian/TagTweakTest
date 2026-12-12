@@ -6,15 +6,14 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import { getCollection } from 'astro:content';
 import PostCard from '../components/PostCard.astro';
 
-const posts = (await getCollection('blog', ({ slug }) => slug !== 'using-mdx'))
+const posts = (await getCollection('blog'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const featured = posts.find(({ slug }) => slug === 'google-tag-gateway-cloudfront');
+const featured = posts.find((post) => post.data.featured) ?? posts[0];
 const topics = ['Tagging', 'Analytics', 'Site updates'].filter(
   (topic) => posts.some((post) => post.data.topic === topic)
 );
-const eyebrow = 'flex items-center gap-2.5 font-mono text-[.81rem] leading-[1.4] font-semibold tracking-[.08em] uppercase before:h-px before:w-5 before:bg-current';
 const diagramNode = 'grid min-h-12 place-content-center rounded-sm border px-1 text-center font-mono text-[clamp(.7rem,1.3vw,.85rem)] leading-tight font-bold';
-const diagramEndpoint = `${diagramNode} border-border-strong bg-surface-raised text-ink`;
+const diagramEndpoint = `${diagramNode} border-border-strong bg-surface-featured text-ink`;
 ---
 
 <!doctype html>
@@ -26,53 +25,58 @@ const diagramEndpoint = `${diagramNode} border-border-strong bg-surface-raised t
     <Header />
     <main id="main" tabindex="-1">
       <section class="bg-hero text-hero-ink" aria-labelledby="hero-title">
-        <div class="mx-auto grid max-w-site items-center gap-[clamp(1.65rem,5vw,5.25rem)] px-4 py-[clamp(2.6rem,7vw,6rem)] wide:grid-cols-[1.12fr_1fr] wide:px-8">
+        <div class="mx-auto grid max-w-site items-center gap-[clamp(1.5rem,5vw,5.25rem)] px-4 py-[clamp(2rem,4.5vw,3.5rem)] wide:grid-cols-[1.12fr_1fr] wide:px-8">
           <div>
-            <p class:list={[eyebrow, 'text-hero-highlight']}>Digital measurement</p>
-            <h1 id="hero-title" class="mt-[.95rem] mb-[1.15rem] text-[clamp(3rem,6.4vw,6.3rem)] leading-[.92] font-[750] tracking-[-.07em]">
-              Better tracking<span class="block text-hero-highlight">starts here.</span>
+            <h1 id="hero-title" class="mb-[1.15rem] text-[clamp(3rem,5.6vw,5.4rem)] leading-[.92] font-[750] tracking-[-.04em] text-balance">
+              Tag it. Tweak it. <span class="block text-hero-highlight">Test it.</span>
             </h1>
-            <p class="max-w-[36ch] text-[clamp(1rem,1.6vw,1.2rem)] text-hero-muted">
+            <p class="max-w-[36ch] text-[clamp(1rem,1.6vw,1.2rem)] text-pretty text-hero-muted">
               Practical guides to tag management, web analytics and debugging what happens in the browser.
             </p>
           </div>
           {featured && (
-            <article class="min-w-0 overflow-hidden rounded-[.65rem] bg-surface-raised text-ink">
-              <figure class="grid min-h-[10.25rem] content-center gap-3 border-b border-diagram-border bg-diagram bg-[radial-gradient(var(--diagram-dot)_1px,transparent_1px)] px-[clamp(.85rem,3vw,2.25rem)] py-5 [background-size:14px_14px]">
-                <figcaption class="justify-self-start bg-diagram px-1 font-mono text-[.78rem] leading-[1.4] font-semibold text-diagram-ink">
-                  First-party request path
-                </figcaption>
-                <ol class="isolate grid list-none grid-cols-[1fr_1.23fr_1fr] gap-[clamp(.55rem,2vw,1.5rem)] bg-[linear-gradient(var(--diagram-line),var(--diagram-line))] bg-[length:100%_1px] bg-center bg-no-repeat" role="list">
-                  <li class={diagramEndpoint}>Browser</li>
-                  <li class:list={[diagramNode, 'border-selected bg-selected text-diagram-selected-ink']}>
-                    CloudFront<small class="mt-1 text-[inherit] font-normal">/metrics/</small>
-                  </li>
-                  <li class={diagramEndpoint}>fps.goog</li>
-                </ol>
-              </figure>
+            <article class="min-w-0 overflow-hidden rounded-[.65rem] bg-surface-featured text-ink">
+              {/* The diagram illustrates the Google Tag Gateway article only. */}
+              {featured.slug === 'google-tag-gateway-cloudfront' && (
+                <figure class="grid min-h-[7.5rem] content-center gap-3 border-b border-diagram-border bg-diagram bg-[radial-gradient(var(--diagram-dot)_1px,transparent_1px)] px-[clamp(.85rem,3vw,2.25rem)] py-5 [background-size:14px_14px] wide:min-h-[10.25rem]">
+                  <figcaption class="justify-self-start bg-diagram px-1 font-mono text-[.78rem] leading-[1.4] font-semibold text-diagram-ink">
+                    First-party request path
+                  </figcaption>
+                  <ol class="isolate grid list-none grid-cols-[1fr_1.23fr_1fr] gap-[clamp(.55rem,2vw,1.5rem)] bg-[linear-gradient(var(--diagram-line),var(--diagram-line))] bg-[length:100%_1px] bg-center bg-no-repeat" role="list">
+                    <li class={diagramEndpoint}>Browser</li>
+                    <li class:list={[diagramNode, 'border-selected bg-selected text-diagram-selected-ink']}>
+                      CloudFront<small class="mt-1 block text-[length:max(.6875rem,.8em)] font-normal">/metrics/</small>
+                    </li>
+                    <li class={diagramEndpoint}>fps.goog</li>
+                  </ol>
+                </figure>
+              )}
               <div class="p-[clamp(1.1rem,2.9vw,2.1rem)]">
-                <p class:list={[eyebrow, 'text-accent']}>Featured guide</p>
-                <h2 class="mt-2 mb-2.5 max-w-[19ch] text-[clamp(1.58rem,3.1vw,2.55rem)] leading-[1.03] font-bold tracking-[-.062em]">
+                <h2 class="mb-2.5 max-w-[19ch] text-[clamp(1.58rem,3.1vw,2.55rem)] leading-[1.03] font-bold tracking-[-.035em] text-balance">
                   {featured.data.title}
                 </h2>
-                <p class="max-w-[52ch] text-ink-muted">See why the full request path matters when you route Google tags through CloudFront.</p>
-                <a class="mt-4 inline-block font-bold text-accent underline underline-offset-4 hover:text-accent-strong" href={`/${featured.slug}/`} aria-label={`Read the guide: ${featured.data.title}`}>Read the guide</a>
+                <p class="max-w-[52ch] text-pretty text-ink-muted">{featured.data.featuredBlurb ?? featured.data.description}</p>
+                <a class="mt-2 inline-flex min-h-11 items-center font-bold text-accent underline underline-offset-4 hover:text-accent-strong" href={`/${featured.slug}/`} aria-label={`Read the guide: ${featured.data.title}`}>Read the guide</a>
               </div>
             </article>
           )}
         </div>
       </section>
       <section id="articles" class="bg-surface text-ink" aria-labelledby="articles-title">
-        <div class="mx-auto max-w-site px-4 py-[clamp(2.15rem,5.5vw,4.35rem)] wide:px-8">
+        <div class="mx-auto max-w-site px-4 pt-[clamp(2rem,4vw,3rem)] pb-[clamp(2.15rem,5.5vw,4.35rem)] wide:px-8">
           <div class="mb-5 flex flex-wrap items-end justify-between gap-x-5 gap-y-3">
-            <h2 id="articles-title" class="text-[clamp(2.1rem,4.2vw,3.55rem)] leading-none font-bold tracking-[-.075em]">Article index</h2>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <h2 id="articles-title" class="text-[clamp(2.1rem,4.2vw,3.55rem)] leading-none font-bold tracking-[-.04em] text-balance">Article index</h2>
+              <p id="article-count" class="font-mono text-[.81rem] leading-[1.4] text-ink-muted tabular-nums" role="status">{posts.length} articles</p>
+            </div>
             {topics.length > 0 && (
               <div id="article-filters" role="group" aria-label="Filter articles by topic" hidden>
-                <div class="flex flex-wrap gap-1.5">
+                {/* Pills stay 32px tall; the ::after extends each hit area to 44px and gap-y-3 keeps wrapped rows from overlapping. */}
+                <div class="flex flex-wrap gap-x-1.5 gap-y-3">
                   {['All', ...topics].map((topic) => (
                     <button
                       type="button"
-                      class="cursor-pointer rounded-full border border-border-strong px-3 py-1.5 text-sm leading-tight font-semibold hover:bg-accent-soft aria-pressed:border-selected aria-pressed:bg-selected aria-pressed:text-selected-ink"
+                      class="relative min-h-8 cursor-pointer rounded-full border border-border-strong px-3 py-1.5 text-sm leading-tight font-semibold after:absolute after:inset-x-0 after:-inset-y-1.5 hover:bg-accent-soft aria-pressed:border-selected aria-pressed:bg-selected aria-pressed:text-selected-ink"
                       data-filter={topic}
                       aria-pressed={topic === 'All' ? 'true' : 'false'}
                     >{topic}</button>
@@ -81,9 +85,9 @@ const diagramEndpoint = `${diagramNode} border-border-strong bg-surface-raised t
               </div>
             )}
           </div>
-          <p id="article-filter-status" class="sr-only" role="status"></p>
           <div id="article-list" class="border-t border-border-strong">
-            {posts.map((post) => <PostCard post={post} />)}
+            {/* The featured post stays in the list so every topic filter is complete. PENDING: PostCard needs a `featured?: boolean` prop that renders a visible "Featured" label. */}
+            {posts.map((post) => <PostCard post={post} featured={post.id === featured?.id} />)}
           </div>
         </div>
       </section>
@@ -91,23 +95,37 @@ const diagramEndpoint = `${diagramNode} border-border-strong bg-surface-raised t
     <Footer />
     <script>
       const filters = document.querySelector<HTMLElement>('#article-filters');
-      const status = document.querySelector<HTMLElement>('#article-filter-status');
-      const buttons = filters?.querySelectorAll<HTMLButtonElement>('button[data-filter]');
+      const count = document.querySelector<HTMLElement>('#article-count');
+      const buttons = [...(filters?.querySelectorAll<HTMLButtonElement>('button[data-filter]') ?? [])];
       const articles = document.querySelectorAll<HTMLElement>('#article-list [data-topic]');
 
-      if (filters && buttons && status) {
-        for (const selected of buttons) {
-          selected.addEventListener('click', () => {
-            for (const button of buttons) {
-              button.setAttribute('aria-pressed', String(button === selected));
-            }
-            let visible = 0;
-            for (const article of articles) {
-              article.hidden = selected.dataset.filter !== 'All'
-                && article.dataset.topic !== selected.dataset.filter;
-              if (!article.hidden) visible++;
-            }
-            status.textContent = `${visible} ${visible === 1 ? 'article' : 'articles'} shown`;
+      function show(topic: string) {
+        for (const button of buttons) {
+          button.setAttribute('aria-pressed', String(button.dataset.filter === topic));
+        }
+        let visible = 0;
+        for (const article of articles) {
+          article.hidden = topic !== 'All' && article.dataset.topic !== topic;
+          if (!article.hidden) visible++;
+        }
+        // e.g. "3 Tagging articles" or "9 articles"
+        const label = topic === 'All' ? '' : `${topic} `;
+        count!.textContent = `${visible} ${label}${visible === 1 ? 'article' : 'articles'}`;
+      }
+
+      if (filters && count && buttons.length) {
+        // ?topic= keeps the filter across refresh, Back and shared links; unknown values show All.
+        const requested = new URLSearchParams(location.search).get('topic');
+        if (requested && buttons.some((button) => button.dataset.filter === requested)) show(requested);
+
+        for (const button of buttons) {
+          button.addEventListener('click', () => {
+            const topic = button.dataset.filter ?? 'All';
+            show(topic);
+            const url = new URL(location.href);
+            if (topic === 'All') url.searchParams.delete('topic');
+            else url.searchParams.set('topic', topic);
+            history.replaceState(history.state, '', url);
           });
         }
         filters.hidden = false;

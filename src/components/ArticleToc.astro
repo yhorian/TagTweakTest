@@ -1,0 +1,50 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+const link = 'block py-0.5 text-ink-muted no-underline hover:text-ink hover:underline aria-[current=true]:font-semibold aria-[current=true]:text-ink';
+---
+
+<!-- Narrow screens: collapsible list above the article body. -->
+<details class="mb-8 rounded-md border border-border bg-surface-raised xl:hidden">
+  <summary class="cursor-pointer px-4 py-3 text-sm font-semibold">On this page</summary>
+  <nav class="border-t border-border px-4 py-3" aria-label="On this page" data-toc>
+    <ol class="grid gap-1.5 text-[.94rem] leading-snug" role="list">
+      {headings.map(({ slug, text }) => <li><a class={link} href={`#${slug}`}>{text}</a></li>)}
+    </ol>
+  </nav>
+</details>
+
+<!-- Wide screens: sticky list in the right gutter, positioned against the relative <main>. -->
+<div class="absolute inset-y-0 left-full hidden w-52 xl:block">
+  <nav class="sticky top-6 mt-12 max-h-[calc(100dvh-3rem)] overflow-y-auto p-2" aria-label="On this page" data-toc>
+    <p class="mb-2 text-sm font-semibold">On this page</p>
+    <ol class="grid gap-2 text-sm leading-snug" role="list">
+      {headings.map(({ slug, text }) => <li><a class={link} href={`#${slug}`}>{text}</a></li>)}
+    </ol>
+  </nav>
+</div>
+
+<script>
+  // Scrollspy: the current section is the last heading above 30% of the viewport.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a')];
+  const targets = [...new Set(links.map((a) => a.getAttribute('href')!.slice(1)))]
+    .map((id) => document.getElementById(id))
+    .filter((el) => el !== null);
+
+  const update = () => {
+    const line = innerHeight * 0.3;
+    const current = targets.filter((el) => el.getBoundingClientRect().top < line).at(-1);
+    for (const a of links) {
+      if (current && a.getAttribute('href') === `#${current.id}`) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+  };
+
+  const observer = new IntersectionObserver(update, { rootMargin: '0px 0px -70% 0px' });
+  for (const el of targets) observer.observe(el);
+</script>

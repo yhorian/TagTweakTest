@@ -5,11 +5,9 @@ topic: 'Site updates'
 pubDate: 'Oct 29 2025'
 ---
 
-# Check out Cardiff.marketing
-
 Cardiff.marketing is a sister site to TagTweak, that has a few tips for your marketing sites.
 
-## Tracking how the user reached your page
+## See cross-domain tracking in action
 
 Cross domain tracking with GA4 is pretty easy, just setup the link then click a link:
 
